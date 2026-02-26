@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Real-time ESP32 sensor dashboard — temperature, humidity & LED status" />
+    <title>ESP32 Monitor</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <div>
+                <h1 class="title">ESP32 Monitor</h1>
+                <span class="subtitle">Humidity Temperature &amp; light</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="connection-badge">
+                <span id="statusDot" class="status-dot disconnected"></span>
+                <span id="statusText">Connecting…</span>
+            </div>
+        </div>
+    </header>
+
+
+    <main class="dashboard">
+
+
+        <section class="cards-row">
+
+            <div class="card temp" id="cardTemp">
+                <div class="card-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+                    </svg>
+                </div>
+                <div class="card-label">Temperature</div>
+                <div class="card-value" id="tempValue">--</div>
+                <div class="card-unit">°C</div>
+                <div class="card-bar">
+                    <div class="card-bar-fill temp-bar" id="tempBar"></div>
+                </div>
+            </div>
+
+            <div class="card humid" id="cardHumid">
+                <div class="card-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                    </svg>
+                </div>
+                <div class="card-label">Humidity</div>
+                <div class="card-value" id="humidValue">--</div>
+                <div class="card-unit">%</div>
+                <div class="card-bar">
+                    <div class="card-bar-fill humid-bar" id="humidBar"></div>
+                </div>
+            </div>
+
+            <div class="card led" id="cardLed">
+                <div class="card-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18h6" />
+                        <path d="M10 22h4" />
+                        <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" />
+                    </svg>
+                </div>
+                <div class="card-label">LED Status</div>
+                <div class="card-value" id="ledValue">--</div>
+                <div class="card-unit">Touch Sensor</div>
+                <div class="led-indicator" id="ledIndicator"></div>
+            </div>
+
+        </section>
+
+        <section class="charts-row">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2 class="chart-title">🌡️ Temperature History</h2>
+                    <span class="chart-range">Last 10 min</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="tempChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2 class="chart-title">💧 Humidity History</h2>
+                    <span class="chart-range">Last 10 min</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="humidChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="log-section">
+            <div class="log-card">
+                <div class="log-header">
+                    <h2 class="log-title">📋 Event Log</h2>
+                    <button class="btn-clear" id="btnClear">Clear</button>
+                </div>
+                <div class="log-wrapper">
+                    <table class="log-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Type</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logBody">
+                            <tr class="log-empty">
+                                <td colspan="3">Waiting for data…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>ESP32 Monitor made by 67991045 67991037 67991048</span>
+    </footer>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="/app.js"></script>
+
+</body>
+
+</html>
